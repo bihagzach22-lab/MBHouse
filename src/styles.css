@@ -1,0 +1,120 @@
+:root {
+  --brand: #15735d;
+  --brand-dark: #0e5746;
+  --brand-soft: #e8f7f1;
+  --accent: #f5a623;
+  --accent-soft: #fff5df;
+  --ink: #1d2939;
+  --muted: #667085;
+  --paper: #ffffff;
+  --surface: #f8fbf9;
+  --line: #dae7e1;
+  --shadow: 0 22px 60px rgba(16, 67, 53, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a,
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1140px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 13px;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border: 1px solid #cdece1;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.section-title {
+  margin: 10px 0 14px;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.section-lead {
+  max-width: 730px;
+  margin: 0 auto 34px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.center-text {
+  text-align: center;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.primary-btn {
+  color: #ffffff;
+  background: var(--brand);
+  box-shadow: 0 16px 28px rgba(21, 115, 93, 0.22);
+}
+
+.secondary-btn {
+  color: var(--brand-dark);
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-2px);
+}
+
+.full-width {
+  width: 100%;
+}

@@ -1,0 +1,295 @@
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Mercy's Boarding House home">
+    <span class="brand-mark">M</span>
+    <span>
+      <strong>Mercy's</strong>
+      <small>Boarding House</small>
+    </span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="#rooms">Rooms</a>
+    <a href="#gallery">Photos</a>
+    <a href="#location">Location</a>
+    <a href="#danao">Danao Unit</a>
+    <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a>
+  </nav>
+
+  <a class="top-call" [href]="'tel:' + phoneNumber">Call {{ phoneNumber }}</a>
+</header>
+
+<main id="home">
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge">Rooms for Rent in Cambaro, Mandaue City</span>
+        <h1>Mercy's Boarding House</h1>
+        <p class="hero-lead">
+          Affordable boarding rooms near Bebong's Bakery, New Era Hotel, and Prince Warehouse.
+          A practical choice for renters who want a convenient location and easy contact before visiting.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-btn" [href]="'tel:' + phoneNumber">Call Now</a>
+          <a class="secondary-btn" href="#rooms">View Rooms</a>
+
+          <a
+            class="facebook-btn"
+            [href]="facebookUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Facebook Group
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <strong>For inquiries:</strong> Please call or text first to ask about room details, pricing, and viewing schedule.
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <div class="hero-slider">
+          <img
+            *ngFor="let image of heroImages; let i = index"
+            [src]="image"
+            [alt]="'Mercy Boarding House photo ' + (i + 1)"
+            class="hero-slide"
+            [class.active]="i === currentHeroIndex"
+          >
+        </div>
+
+        <div class="price-card">
+          <span>For Room Inquiries</span>
+          <strong>Call Us</strong>
+          <p>{{ phoneNumber }}</p>
+        </div>
+
+        <div class="hero-dots" aria-label="Hero photo navigation">
+          <button
+            *ngFor="let image of heroImages; let i = index"
+            type="button"
+            [class.active]="i === currentHeroIndex"
+            (click)="goToHeroImage(i)"
+            aria-label="Show photo"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-info" aria-label="Important rental information">
+    <div class="container info-grid">
+      <article>
+        <span>📍</span>
+        <div>
+          <strong>Address</strong>
+          <p>{{ address }}</p>
+        </div>
+      </article>
+      <article>
+        <span>🧭</span>
+        <div>
+          <strong>Landmark</strong>
+          <p>Behind Bebong's Bakery or New Era Hotel, near Prince Warehouse.</p>
+        </div>
+      </article>
+      <article>
+        <span>☎️</span>
+        <div>
+          <strong>Contact</strong>
+          <p>{{ phoneNumber }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="container center-text">
+      <span class="badge">Rental Highlights</span>
+      <h2 class="section-title">Clear details renters can check quickly.</h2>
+      <p class="section-lead">
+        This landing page focuses on price, room availability, photos, utilities, location, and contact details
+        so possible renters can decide faster.
+      </p>
+
+      <div class="feature-grid">
+        <article class="feature-card" *ngFor="let item of features">
+          <span>{{ item.icon }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-strip" id="gallery">
+    <div class="container section-heading-row">
+      <div>
+        <span class="badge">Actual Photos</span>
+        <h2 class="section-title">Mercy's Boarding House room photos</h2>
+      </div>
+      <p>
+        Uploaded images are included in the page to help renters preview the room, kitchen, window, flooring,
+        and comfort-room area before calling.
+      </p>
+    </div>
+
+    <div class="container gallery-grid">
+      <figure *ngFor="let image of boardingGallery">
+        <img [src]="image.src" [alt]="image.alt">
+      </figure>
+    </div>
+  </section>
+
+  <section class="rooms-section" id="rooms">
+    <div class="container">
+      <div class="section-heading-row">
+        <div>
+          <span class="badge">Apartment Rooms</span>
+          <h2 class="section-title">Room options and apartment facilities</h2>
+        </div>
+        <p>
+          These room photos and details are provided to help renters preview the place.
+          Please contact the owner directly for current room details, pricing, and viewing schedule.
+        </p>
+      </div>
+
+      <div class="room-grid">
+        <article class="room-card" *ngFor="let room of rooms">
+          <div class="room-image">
+            <img [src]="room.image" [alt]="'Mercy Boarding House Room ' + room.number">
+          </div>
+
+          <div class="room-card-body">
+            <div class="room-card-top">
+              <span class="room-number">Room {{ room.number }}</span>
+            </div>
+
+            <h3>{{ room.title }}</h3>
+
+            <p class="room-description">
+              {{ room.description }}
+            </p>
+
+            <ul>
+              <li *ngFor="let detail of room.details">{{ detail }}</li>
+            </ul>
+
+            <a [href]="'tel:' + phoneNumber">Call to ask details</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="details-section">
+    <div class="container details-grid">
+      <article class="notice-card primary-notice">
+        <span class="badge">Private Room Feature</span>
+        <h2>Room No. 9 has private facilities</h2>
+        <p>
+          Room No. 9 is good for one or two persons only. It is the only room with its own comfort room and own dishwashing/kitchen area.
+        </p>
+        <ul class="check-list">
+          <li>Own comfort room</li>
+          <li>Dishwashing and kitchen area</li>
+          <li>Own electric meter per room</li>
+          <li>Water billed per person</li>
+        </ul>
+      </article>
+
+      <article class="notice-card soft-notice">
+        <span class="badge">Shared Facilities</span>
+        <h2>Facilities for the other rooms</h2>
+        <p>
+          Rooms 1 to 8 use the shared washing station, shared cooking area, and 3 outside comfort rooms.
+          Please call first to ask about current room details and viewing schedule.
+        </p>
+        <a class="primary-btn full-width" [href]="'tel:' + phoneNumber">Call {{ phoneNumber }}</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="location-section" id="location">
+    <div class="container location-grid">
+      <div>
+        <span class="badge">Google Map</span>
+        <h2 class="section-title">Find us near Bebong's Bakery, Cambaro.</h2>
+        <p>
+          Use Bebong's Bakery at 754 Plaridel Street, Cambaro, Mandaue City as the main landmark.
+          The actual apartment is located at the back area around this location.
+        </p>
+        <div class="location-list">
+          <p><strong>Address:</strong> {{ address }}</p>
+          <p><strong>Nearby:</strong> Bebong's Bakery, New Era Hotel, Prince Warehouse</p>
+          <p><strong>Contact:</strong> {{ phoneNumber }}</p>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="Map to Bebong's Bakery landmark in Cambaro Mandaue City"
+          src="https://www.google.com/maps?q=Bebong's%20Bakery%20754%20Plaridel%20Street%20Cambaro%20Mandaue%20City&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="danao-section" id="danao">
+    <div class="container danao-grid">
+      <div class="danao-copy">
+        <span class="badge">Additional Property</span>
+        <h2 class="section-title">Deca Homes Subdivision, Sabang Danao</h2>
+        <p>
+          Newly renovated, repaired, and repainted unit at Deca Homes Cebu Phase 1. This property has front and back spaces,
+          two bedrooms, one toilet and bath, and space at the back that may be extended into a third room.
+        </p>
+        <div class="property-facts">
+          <span>2 Bedrooms</span>
+          <span>1 Toilet & Bath</span>
+          <span>Front and Back Spaces</span>
+          <span>Expandable Back Area</span>
+        </div>
+      </div>
+
+      <div class="danao-gallery">
+        <figure *ngFor="let image of decaImages">
+          <img [src]="image.src" [alt]="image.alt">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="container contact-card">
+      <span class="badge">Ready to inquire?</span>
+      <h2>Call Mercy's Boarding House for room inquiries and viewing.</h2>
+      <p>
+        Ask about room details, pricing, viewing schedule, and directions using the Bebong's Bakery landmark.
+      </p>
+      <div class="contact-actions">
+        <a class="primary-btn" [href]="'tel:' + phoneNumber">Call {{ phoneNumber }}</a>
+        <a class="secondary-btn" [href]="'sms:' + phoneNumber">Text {{ phoneNumber }}</a>
+
+        <a
+          class="facebook-contact-btn"
+          [href]="facebookUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit Mercy's Boarding House on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <p>© 2026 Mercy's Boarding House. Rooms for rent in Cambaro, Mandaue City.</p>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
